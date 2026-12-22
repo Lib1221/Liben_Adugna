@@ -4,6 +4,7 @@ import { m } from "framer-motion";
 import SectionHeader from "../ui/SectionHeader";
 import { trackEvent } from "../../utils/analytics";
 import { resume } from "../../data/resume";
+import { withBase } from "../../lib/site";
 
 /**
  * A CV, laid out like one: period in the left column, the work in the right, separated by
@@ -27,7 +28,7 @@ const ResumeSection: React.FC = () => {
         aside={
           <div className="flex flex-wrap gap-2 print:hidden">
             <a
-              href="/resume.pdf"
+              href={withBase("/resume.pdf")}
               download
               onClick={() => trackEvent("resume_download")}
               className="inline-flex items-center gap-2 rounded-lg bg-yellow-500 px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-yellow-400"

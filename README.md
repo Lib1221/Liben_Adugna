@@ -51,6 +51,10 @@ Bump `SITE.updated` in `src/lib/site.ts` and `now.updated` in `src/data/siteCont
 
 `vercel.json` sets clean URLs, an SPA fallback for client-side navigation, immutable caching for hashed assets, and security headers. Directory index files from the prerender take precedence over the fallback, so every route serves its own prerendered HTML on first load.
 
+### GitHub Pages
+
+`.github/workflows/pages.yml` builds the site with `SITE_BASE=/Liben_Adugna` and publishes it to <https://lib1221.github.io/Liben_Adugna/> on every push to `main`. The repository setting **Pages > Source** must be **GitHub Actions**. The chatbot and generated preview cards need Vercel, so this version leaves them out.
+
 ## Documentation
 
 Developer docs live in [`docs/`](docs/):

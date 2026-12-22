@@ -5,7 +5,7 @@ import { FaGithub, FaYoutube, FaExternalLinkAlt } from "react-icons/fa";
 import { projects } from "../../data/projects";
 import type { Project } from "../../data/projects";
 import { techIcons } from "../../data/techIcons";
-import { projectPath } from "../../lib/site";
+import { projectPath, withBase } from "../../lib/site";
 import { navigate } from "../../lib/useRoute";
 import { trackEvent } from "../../utils/analytics";
 
@@ -46,7 +46,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ project }) => {
   return (
     <article>
       <a
-        href="/projects"
+        href={withBase("/projects")}
         onClick={(event) => go(event, "/projects")}
         className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-yellow-500 mb-6"
       >
@@ -57,7 +57,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ project }) => {
       <m.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
         <div className="mb-8 overflow-hidden rounded-xl border border-gray-800 bg-dark-200">
           <img
-            src={project.image}
+            src={withBase(project.image)}
             alt=""
             className="aspect-[21/9] w-full object-cover"
             decoding="async"
@@ -182,7 +182,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ project }) => {
               <p className="text-xs text-gray-400 mt-1">{project.duration}</p>
             </div>
             <a
-              href="/contact"
+              href={withBase("/contact")}
               onClick={(event) => go(event, "/contact")}
               className="block rounded-lg bg-yellow-500 px-4 py-2.5 text-center text-sm font-semibold text-black transition-colors hover:bg-yellow-400"
             >
@@ -198,7 +198,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ project }) => {
               {related.map((candidate) => (
                 <a
                   key={candidate.title}
-                  href={projectPath(candidate)}
+                  href={withBase(projectPath(candidate))}
                   onClick={(event) => go(event, projectPath(candidate))}
                   className="surface surface-interactive group p-5"
                 >

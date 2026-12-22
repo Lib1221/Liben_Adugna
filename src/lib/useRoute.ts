@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { parsePath, pathForLegacyHash, routeMeta, SITE, ogImageUrl } from "./site";
+import { BASE, parsePath, pathForLegacyHash, routeMeta, SITE, ogImageUrl, withBase } from "./site";
 import type { Route } from "./site";
 
 const ROUTE_EVENT = "liben:navigate";
@@ -7,17 +7,18 @@ const ROUTE_EVENT = "liben:navigate";
 /** Push a new path and notify every useRoute() subscriber. Works outside React too. */
 export const navigate = (path: string, options: { replace?: boolean } = {}) => {
   if (typeof window === "undefined") return;
-  if (window.location.pathname === path && !options.replace) return;
+  const target = withBase(path);
+  if (window.location.pathname === target && !options.replace) return;
   const method = options.replace ? "replaceState" : "pushState";
-  window.history[method](null, "", path);
+  window.history[method](null, "", target);
   window.dispatchEvent(new Event(ROUTE_EVENT));
 };
 
 const currentRoute = (): Route => {
   if (typeof window === "undefined") return { kind: "home" };
   const legacy = pathForLegacyHash(window.location.hash);
-  if (legacy && window.location.pathname === "/") {
-    window.history.replaceState(null, "", legacy);
+  if (legacy && window.location.pathname === `${BASE}/`) {
+    window.history.replaceState(null, "", withBase(legacy));
   }
   return parsePath(window.location.pathname);
 };

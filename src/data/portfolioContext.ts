@@ -1,7 +1,7 @@
 import { projects } from './projects';
 import { skills, stackDomains } from './skills';
 import { resume } from './resume';
-import { projectPath } from '../lib/site';
+import { projectPath, SITE } from '../lib/site';
 
 /**
  * Portfolio Context - Comprehensive knowledge base for AI Assistant
@@ -76,7 +76,7 @@ Foundation in data structures and algorithms with 400+ competitive programming p
         liveDemo: project.liveDemo,
         youtubeLink: project.youtubeLink,
         isPrivate: project.isPrivate || false,
-        page: `https://www.liben.dev${projectPath(project)}`,
+        page: `${SITE.origin}${projectPath(project)}`,
     })),
 
     contactInfo: {

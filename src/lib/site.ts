@@ -6,8 +6,20 @@ import { projects } from "../data/projects";
 import type { Project } from "../data/projects";
 import { headline, availability } from "../data/siteContent";
 
+// Set at build time by vite.config.ts and scripts/prerender.mjs. Absent in the Vercel functions.
+declare const __SITE_BASE__: string | undefined;
+declare const __SITE_ORIGIN__: string | undefined;
+
+/** Folder the site is served from: "" on its own domain, "/Liben_Adugna" on GitHub Pages. */
+export const BASE: string = typeof __SITE_BASE__ === "undefined" ? "" : __SITE_BASE__;
+
+/** Turn a site path such as "/resume" into a usable href. Leaves external URLs alone. */
+export const withBase = <T extends string | undefined>(path: T): T =>
+  (path?.startsWith("/") ? `${BASE}${path}` : path) as T;
+
 export const SITE = {
-  origin: "https://www.liben.dev",
+  /** Includes the base folder. */
+  origin: typeof __SITE_ORIGIN__ === "undefined" ? "https://www.liben.dev" : __SITE_ORIGIN__,
   name: "Liben Adugna",
   shortName: "liben.dev",
   email: "libenadugna285@gmail.com",
@@ -17,7 +29,7 @@ export const SITE = {
   leetcode: "https://leetcode.com/libenadugna",
   codeforces: "https://codeforces.com/profile/Hehehc",
   portrait: "https://res.cloudinary.com/dkiuz3gfn/image/upload/v1759949739/liben_fupt3c.jpg",
-  updated: "2026-09-08",
+  updated: "2026-12-23",
 } as const;
 
 export type Section = "About" | "Resume" | "Portfolio" | "Blog" | "Contact";
@@ -89,7 +101,8 @@ export const pathForLegacyHash = (hash: string): string | null => {
 };
 
 const trim = (pathname: string): string => {
-  const cleaned = pathname.replace(/\/+$/, "").replace(/\.html$/, "");
+  const local = BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname;
+  const cleaned = local.replace(/\/+$/, "").replace(/\.html$/, "");
   return cleaned === "" ? "/" : cleaned;
 };
 
@@ -207,8 +220,9 @@ export const routeMeta = (route: Route): RouteMeta => {
   }
 };
 
-/** Absolute URL for the preview card of a route. Served by api/og.ts on Vercel. */
+/** Absolute URL for the preview card of a route. Served by api/og.ts on Vercel; static hosts use the portrait. */
 export const ogImageUrl = (meta: RouteMeta): string => {
+  if (BASE) return SITE.portrait;
   const params = new URLSearchParams({ title: meta.ogTitle, subtitle: meta.ogSubtitle });
   return `${SITE.origin}/api/og?${params.toString()}`;
 };

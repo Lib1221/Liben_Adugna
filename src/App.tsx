@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from "react";
 import Sidebar from "./components/Sidebar";
+import { BASE } from "./lib/site";
 import Main from "./components/Main";
 const AIChatbot = lazy(() => import("./components/AIChatbot"));
 import Footer from "./components/Footer";
@@ -67,12 +68,12 @@ function App() {
       <div className="print:hidden">
         <ScrollToTop />
         <Suspense fallback={null}>
-          <AIChatbot />
+          {!BASE && <AIChatbot />}
         </Suspense>
       </div>
 
       {/* Analytics */}
-      <Analytics />
+      {!BASE && <Analytics />}
     </div>
     </LazyMotion>
   );

@@ -9,6 +9,7 @@ import {
 import { SiLeetcode, SiCodeforces } from "react-icons/si";
 import { m } from "framer-motion";
 import GitHubPulse from "./ui/GitHubPulse";
+import { withBase } from "../lib/site";
 
 /**
  * Identity card. Previously it carried a role badge, four role pills, an availability pill and
@@ -58,7 +59,7 @@ const Sidebar: React.FC = () => {
         </p>
 
         <a
-          href="/resume.pdf"
+          href={withBase("/resume.pdf")}
           download
           className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-yellow-500 py-2.5 font-semibold text-black transition-colors hover:bg-yellow-400"
         >

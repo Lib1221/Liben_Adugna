@@ -9,7 +9,7 @@ import FeaturedProject from "../ui/FeaturedProject";
 import SectionHeader from "../ui/SectionHeader";
 import { trackEvent } from "../../utils/analytics";
 import { rankSearchResults } from "../../utils/search";
-import { projectPath } from "../../lib/site";
+import { projectPath, withBase } from "../../lib/site";
 import { navigate } from "../../lib/useRoute";
 
 const categories = ["All", "AI/ML", "Data Science", "Mobile", "Web", "MLOps"];
@@ -182,7 +182,7 @@ const ProjectCard: React.FC<{ project: Project; index: number; onCaseStudy: () =
           <div className="absolute inset-0 bg-dark-200 shimmer" />
         )}
         <img
-          src={project.image}
+          src={withBase(project.image)}
           alt=""
           loading="lazy"
           decoding="async"
@@ -207,7 +207,7 @@ const ProjectCard: React.FC<{ project: Project; index: number; onCaseStudy: () =
         <p className="eyebrow mb-2">{project.category}</p>
         <h3 className="mb-1 text-[17px] font-semibold text-white transition-colors group-hover:text-yellow-500">
           <a
-            href={projectPath(project)}
+            href={withBase(projectPath(project))}
             onClick={(event) => {
               event.preventDefault();
               onCaseStudy();
@@ -238,7 +238,7 @@ const ProjectCard: React.FC<{ project: Project; index: number; onCaseStudy: () =
 
         <div className="flex flex-wrap items-center gap-5 border-t border-gray-800 pt-4 text-[13px]">
           <a
-            href={projectPath(project)}
+            href={withBase(projectPath(project))}
             onClick={(event) => {
               event.preventDefault();
               onCaseStudy();

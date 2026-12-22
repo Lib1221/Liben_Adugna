@@ -3,6 +3,7 @@ import { m } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaYoutube } from "react-icons/fa";
 import type { Project } from "../../data/projects";
+import { withBase } from "../../lib/site";
 
 interface FeaturedProjectProps {
   project: Project;
@@ -18,7 +19,7 @@ const FeaturedProject: React.FC<FeaturedProjectProps> = ({ project, onCaseStudy 
   >
     <div className="grid md:grid-cols-2">
       <div className="relative min-h-56 md:order-last">
-        <img src={project.image} alt="" className="h-full w-full object-cover" />
+        <img src={withBase(project.image)} alt="" className="h-full w-full object-cover" />
         <div
           className="absolute inset-0 bg-gradient-to-r from-dark-400 via-dark-400/30 to-transparent md:bg-gradient-to-l"
           aria-hidden="true"

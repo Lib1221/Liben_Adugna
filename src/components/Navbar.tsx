@@ -1,6 +1,6 @@
 import React from "react";
 import { m } from "framer-motion";
-import { pathForSection } from "../lib/site";
+import { pathForSection, withBase } from "../lib/site";
 import type { Section } from "../lib/site";
 
 interface NavbarProps {
@@ -30,7 +30,7 @@ const Navbar: React.FC<NavbarProps> = ({ selected, setSelected }) => (
           return (
             <li key={item.label} className="relative">
               <a
-                href={pathForSection(item.label)}
+                href={withBase(pathForSection(item.label))}
                 onClick={(event) => {
                   event.preventDefault();
                   setSelected(item.label);
@@ -70,7 +70,7 @@ const Navbar: React.FC<NavbarProps> = ({ selected, setSelected }) => (
             return (
               <li key={item.label} className="flex-1">
                 <a
-                  href={pathForSection(item.label)}
+                  href={withBase(pathForSection(item.label))}
                   onClick={(event) => {
                     event.preventDefault();
                     setSelected(item.label);

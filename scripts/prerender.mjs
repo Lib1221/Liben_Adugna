@@ -19,6 +19,12 @@ const root = resolve(new URL("..", import.meta.url).pathname);
 const dist = join(root, "dist");
 const tmp = join(root, "node_modules", ".prerender");
 
+// Same build-time constants as vite.config.ts.
+const define = {
+  __SITE_BASE__: JSON.stringify((process.env.SITE_BASE ?? "").replace(/\/+$/, "")),
+  __SITE_ORIGIN__: JSON.stringify(process.env.SITE_ORIGIN ?? "https://www.liben.dev"),
+};
+
 // Bundle the site model (TypeScript) into a single ESM file Node can import.
 await mkdir(tmp, { recursive: true });
 const bundlePath = join(tmp, "site.mjs");
@@ -29,10 +35,11 @@ await build({
   platform: "node",
   target: "node18",
   outfile: bundlePath,
+  define,
   logLevel: "silent",
 });
 const site = await import(pathToFileURL(bundlePath).href);
-const { SITE, allRoutes, routeMeta, ogImageUrl, projectPath, projectSlug } = site;
+const { SITE, allRoutes, routeMeta, ogImageUrl, projectPath, projectSlug, withBase } = site;
 
 // The data modules the static body needs, bundled the same way.
 const dataPath = join(tmp, "data.mjs");
@@ -44,7 +51,7 @@ await writeFile(
    export { resume } from "${join(root, "src/data/resume.ts")}";
    export { posts } from "${join(root, "src/data/posts.ts")}";`,
 );
-await build({ entryPoints: [join(tmp, "data-entry.ts")], bundle: true, format: "esm", platform: "node", target: "node18", outfile: dataPath, logLevel: "silent" });
+await build({ entryPoints: [join(tmp, "data-entry.ts")], bundle: true, format: "esm", platform: "node", target: "node18", outfile: dataPath, define, logLevel: "silent" });
 const data = await import(pathToFileURL(dataPath).href);
 const { projects, skills, headline, availability, impactMetrics, now, contactConversion, resume, posts } = data;
 
@@ -200,7 +207,7 @@ ${jsonLdFor(route, meta)}
 
 /* ---------- Static body ---------- */
 
-const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
+const link = (href, text) => `<a href="${esc(withBase(href))}">${esc(text)}</a>`;
 const list = (items) => `<ul>\n${items.map((item) => `          <li>${item}</li>`).join("\n")}\n        </ul>`;
 
 const contactLine = () =>

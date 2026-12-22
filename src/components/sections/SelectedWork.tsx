@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaYoutube } from "react-icons/fa";
 import SectionHeader from "../ui/SectionHeader";
 import { projects } from "../../data/projects";
-import { projectPath } from "../../lib/site";
+import { projectPath, withBase } from "../../lib/site";
 import { navigate } from "../../lib/useRoute";
 import { trackEvent } from "../../utils/analytics";
 
@@ -68,7 +68,7 @@ const SelectedWork: React.FC<SelectedWorkProps> = ({ setSelected }) => {
           >
             <div className="aspect-[16/9] overflow-hidden bg-dark-200">
               <img
-                src={project.image}
+                src={withBase(project.image)}
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -81,7 +81,7 @@ const SelectedWork: React.FC<SelectedWorkProps> = ({ setSelected }) => {
 
               <h3 className="text-[17px] font-semibold leading-snug text-white">
                 <a
-                  href={projectPath(project)}
+                  href={withBase(projectPath(project))}
                   onClick={(event) => {
                     event.preventDefault();
                     trackEvent("selected_work_details", { project: project.title });
@@ -99,7 +99,7 @@ const SelectedWork: React.FC<SelectedWorkProps> = ({ setSelected }) => {
 
               <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-gray-800 pt-4 text-[13px]">
                 <a
-                  href={projectPath(project)}
+                  href={withBase(projectPath(project))}
                   onClick={(event) => {
                     event.preventDefault();
                     trackEvent("selected_work_details", { project: project.title });

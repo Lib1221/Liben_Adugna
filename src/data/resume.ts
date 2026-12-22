@@ -32,7 +32,8 @@ export type Certification = {
 const education: EducationEntry[] = [
   {
     qualification: "B.Sc. in Software Engineering",
-    period: "Graduated 2022",
+    institution: "Adama Science and Technology University (ASTU)",
+    period: "Expected June 2027",
     details: "Software development, data structures and algorithms, system design, and database systems.",
   },
   {
@@ -74,7 +75,7 @@ const experience: ExperienceEntry[] = [
   {
     role: "AI Systems Evaluator & Data Architecture Contributor",
     company: "Revelo",
-    period: "Mar 2025 — Mar 2026",
+    period: "Mar 2025 — Sep 2026",
     points: [
       "Evaluated AI outputs on 8 ML models for correctness, consistency, and reliability using structured validation metrics.",
       "Designed behavioral data schemas supporting training and evaluation of 4 AI systems.",
@@ -104,7 +105,7 @@ const experience: ExperienceEntry[] = [
     ],
   },
   {
-    role: "Senior Technical Mentor – Machine Learning",
+    role: "Machine Learning Mentor",
     company: "CSEC (university computing club)",
     period: "Sep 2022 — Jun 2023",
     points: [
@@ -161,7 +162,7 @@ const certifications: Certification[] = [
 ];
 
 const timelineSummary = [
-  { year: "2022", title: "B.Sc. Software Engineering. Started freelance ML work and mentoring at CSEC." },
+  { year: "2022", title: "Started freelance ML work and mentoring at CSEC." },
   { year: "2023", title: "Full-stack engineer at Faris Technology: Django APIs and Flutter apps for 5+ clients." },
   { year: "2024", title: "A2SV algorithms program. Benchmark and evaluation work begins at Afriwork (Turing)." },
   { year: "2025", title: "Terminal-Bench 2.0/3.0 task authoring at Revelo and AfterQuery. Smart Gebere released." },
