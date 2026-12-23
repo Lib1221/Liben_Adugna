@@ -3,12 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # While Settings > Pages > Source is still a branch, GitHub also publishes the raw source and
-  # overwrites this build. Deploy again once that has finished. Remove after switching the
-  # source to GitHub Actions.
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:
